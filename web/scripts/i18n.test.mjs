@@ -154,3 +154,36 @@ test("switching to French persists the locale and reloads once", () => {
   assert.deepEqual(state.writes, [["artex.locale", "fr"]]);
   assert.equal(state.reloads(), 1);
 });
+
+test("Japanese browser preferences keep English until Japanese is selected", () => {
+  for (const tag of ["ja", "ja-JP", "JA-jp"]) {
+    assert.equal(load({ languages: [tag, "fr-FR"] }).api.locale, "en");
+  }
+  assert.equal(load({ saved: "invalid", languages: ["ja-JP"] }).api.locale, "en");
+  assert.equal(load({ blocked: true, languages: ["ja-JP"] }).api.locale, "en");
+  assert.equal(load({ saved: "en", languages: ["ja-JP"] }).api.locale, "en");
+  assert.equal(load({ saved: "fr", languages: ["ja-JP"] }).api.locale, "fr");
+});
+
+test("Japanese persists across reloads, formats dates, and falls back to English", () => {
+  const initial = load({ languages: ["ja-JP"] });
+  assert.equal(initial.api.t("Language"), "Language");
+  initial.api.setLocale("ja");
+  assert.deepEqual(initial.writes, [["artex.locale", "ja"]]);
+  assert.equal(initial.reloads(), 1);
+
+  const { api, document, writes, reloads } = load({
+    saved: initial.writes[0][1],
+    languages: ["en-US"],
+  });
+  assert.equal(api.locale, "ja");
+  assert.equal(document.documentElement.lang, "ja");
+  assert.equal(api.intlLocale, "ja-JP");
+  assert.equal(api.t("Language"), "言語");
+  assert.equal(api.t("Task #{id}", { id: 7 }), "タスク #7");
+  assert.equal(api.t("Unknown {value}", { value: 3 }), "Unknown 3");
+  assert.equal(api.t("__proto__"), "__proto__");
+  api.setLocale("en");
+  assert.deepEqual(writes, [["artex.locale", "en"]]);
+  assert.equal(reloads(), 1);
+});

@@ -6,11 +6,13 @@ to English. Keep keys, `{name}` placeholders, HTML formatting tags, Go template
 actions and literal command/API examples intact when adding translations.
 
 The registered locales are English (`en`), Turkish (`tr`), French (`fr`), Brazilian
-Portuguese (`pt-BR`), Simplified Chinese (`zh-CN`) and Vietnamese (`vi`). The Preferences language control renders
+Portuguese (`pt-BR`), Simplified Chinese (`zh-CN`), Vietnamese (`vi`) and Japanese (`ja`). The Preferences language control renders
 `LOCALES` directly. A saved
 `artex.locale` browser preference takes priority over browser language detection;
 otherwise an exact language tag, then its base language, is matched. Chinese
-browser variants use the available Simplified Chinese dictionary. Static export
+browser variants use the available Simplified Chinese dictionary. Japanese browser
+preferences select English until the user explicitly chooses a language.
+Static export
 and unsupported languages retain the English default. Switching language saves
 the preference and reloads the page, following the existing module-level design.
 
@@ -32,3 +34,8 @@ protocol identifiers and tool output are not rewritten.
 The Vietnamese dictionary was translated from the English source keys by a
 native Vietnamese speaker, with terminology normalized to the terms Vietnamese
 security practitioners use. It has the same interface-only scope.
+
+The Japanese dictionary uses English source keys and draws on the
+[`artex-global` Japanese catalog](https://github.com/jiwoochris/artex-global/blob/06b36d7219244c5e2b6467394f60eca160c785cf/web/messages/ja.json)
+where its English messages and UI context match. See [Japanese translation review](ja-review.md)
+for the Phase 1 review status.
