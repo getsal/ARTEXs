@@ -1,22 +1,20 @@
 # Current State
 
 ## Active Task
-ARTEX の日本語 UI Phase 1 を実装・検証する。
+日本語 UI の翻訳レビューを feature/ja-i18n に反映する。
 
 ## Current Status
-日本語辞書の全 2,812 キーを追加し、日本語の明示選択と保存を実装した。辞書検査、Web の 254 テスト、Biome、型検査付き静的ビルド、最終静的出力のブラウザー確認が通過した。
+翻訳台帳の全 2,812 キーを照合し、自動反映 533 件、個別修正 43 件、現行訳維持 2,236 件。辞書検査、13 件の i18n テスト、辞書の Biome 検査、型検査付き静的ビルドが通過した。
 
 ## Next Action
-公開に向けた訳文の独立レビューを行う場合は ja-review.md を参照する。
+台帳対象の反映は完了。集計と判断根拠は ja-review.md を参照する。
 
 ## Blockers
-実装・自動検証のブロッカーは解消済み。辞書全体の独立した翻訳レビューは未実施。
+なし。台帳対象の未対応 0 件。
 
 ## Relevant Files
-- web/src/i18n/index.ts
 - web/src/i18n/locales/ja.json
 - web/src/i18n/ja-review.md
-- web/scripts/i18n.test.mjs
 
 ## Handover Note
-対象ブランチは feature/ja-i18n。ブラウザー確認には静的ビルドとローカルテスト用 API を使用した。
+表示文言のみ変更した。台帳のレビュー状態は台帳で、今回の反映結果はリポジトリのレビュー記録で確認できる。
