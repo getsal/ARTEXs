@@ -31,3 +31,11 @@
 - 変更　web/src/i18n/locales/ja.json、web/src/i18n/ja-review.md、state/current.md、CHAT_HANDOFF.md、logs/worklog.md。
 - 次の作業　なし。
 - ブロッカー　なし。
+
+## 2026-12-06T00:38:13Z
+
+- 作業　台帳の「要確認」にある識別子を再照合。
+- 結果　原文維持の指定 14 件を辞書に反映。辞書検査、i18n の13テスト、Biome、静的ビルドが通過。
+- 変更　日本語辞書、反映記録、プロジェクト状態と引き継ぎ。
+- 次の作業　なし。
+- ブロッカー　なし。
